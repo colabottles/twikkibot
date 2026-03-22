@@ -1,0 +1,23 @@
+{
+  "name": "twikkibot",
+  "version": "0.1.0",
+  "description": "Co-working Twitch bot for toddcodes",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.3",
+    "dotenv": "^17.3.1",
+    "npm-check-updates": "^19.6.5",
+    "tmi.js": "^1.8.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/tmi.js": "^1.8.6",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  }
+}
