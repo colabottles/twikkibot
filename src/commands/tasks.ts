@@ -141,6 +141,20 @@ export async function handleSoon(ctx: BotContext, args: string[]): Promise<strin
   return `@${username} Added ${texts.length} tasks to front of backlog.`
 }
 
+// !clear — broadcaster only, clears all tasks from the overlay
+export async function handleClear(ctx: BotContext): Promise<string> {
+  const { channel, username } = ctx
+  if (username !== channel) return `@${username} Only the broadcaster can clear the task list.`
+
+  await supabase
+    .from('tasks')
+    .update({ status: 'removed', updated_at: now() })
+    .eq('channel', channel)
+    .in('status', ['active', 'backlog', 'done'])
+
+  return `🗑️ Task list cleared!`
+}
+
 // !done — mark current task done
 // !done next — mark done and start next
 // !done all — mark everything done
