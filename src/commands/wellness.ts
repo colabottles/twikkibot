@@ -105,5 +105,5 @@ export function startWellnessReminders(
     say(random(ENCOURAGEMENT))
   }, 60 * 60 * 1000)
 
-  console.log(`🌱 Wellness reminders active for #${channel}`)
+  // console.log(`🌱 Wellness reminders active for #${channel}`)
 }

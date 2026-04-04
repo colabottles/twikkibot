@@ -31,14 +31,13 @@ const recentMessages = new Set<string>()
 
 client.connect().catch(console.error)
 
-client.on('connected', (addr, port) => {
-  console.log(`✅ Twikkibot connected to ${addr}:${port}`)
-  console.log(`📺 Watching channel: ${process.env.TWITCH_CHANNEL}`)
+// client.on('connected', (addr, port) => {
+//   console.log(`✅ Twikkibot connected to ${addr}:${port}`)
+//   console.log(`📺 Watching channel: ${process.env.TWITCH_CHANNEL}`)
 
   const channel = `#${process.env.TWITCH_CHANNEL}`
   const say = (msg: string) => client.say(channel, msg)
   startWellnessReminders(process.env.TWITCH_CHANNEL!, say)
-})
 
 client.on('message', async (channel, userState, message, self) => {
   if (self) return
